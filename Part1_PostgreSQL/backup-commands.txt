@@ -1,0 +1,32 @@
+# PostgreSQL Backup Commands
+# --------------------------
+
+# 1. Backup a single database
+pg_dump -U postgres -d mydatabase > mydatabase_backup.sql
+
+# 2. Backup all databases
+pg_dumpall -U postgres > all_databases_backup.sql
+
+# 3. Backup with compression (recommended)
+pg_dump -U postgres -d mydatabase | gzip > mydatabase_backup.sql.gz
+
+# 4. Backup a specific schema
+pg_dump -U postgres -d mydatabase -n myschema > myschema_backup.sql
+
+# 5. Backup a specific table
+pg_dump -U postgres -d mydatabase -t mytable > mytable_backup.sql
+
+# 6. Restore a database from SQL file
+psql -U postgres -d mydatabase < mydatabase_backup.sql
+
+# 7. Restore all databases
+psql -U postgres < all_databases_backup.sql
+
+# 8. Restore from compressed backup
+gunzip < mydatabase_backup.sql.gz | psql -U postgres -d mydatabase
+
+# 9. Create a custom-format backup (ideal for large DBs)
+pg_dump -U postgres -Fc mydatabase > mydatabase.dump
+
+# 10. Restore from custom-format backup
+pg_restore -U postgres -d mydatabase mydatabase.dump
